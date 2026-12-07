@@ -3,32 +3,42 @@ import 'package:location/location.dart';
 class LocationService {
   Location location = Location();
 
-  Future<bool> checkAndRequestLocationService() async {
+  Future<void> checkAndRequestLocationService() async {
     var isServiceEnabled = await location.serviceEnabled();
     if (!isServiceEnabled) {
       isServiceEnabled = await location.requestService();
       if (!isServiceEnabled) {
-        return false;
+        throw LocationServiceException;
       }
     }
-    return true;
   }
 
-  Future<bool> checkAndRequestLocationPermission() async {
+  Future<void> checkAndRequestLocationPermission() async {
     var permissionStatus = await location.hasPermission();
     if (permissionStatus == PermissionStatus.deniedForever) {
-      return false;
+      throw LocationPermissionException();
     }
     if (permissionStatus == PermissionStatus.denied) {
       permissionStatus = await location.requestPermission();
+      if (permissionStatus != PermissionStatus.granted) {
+        throw throw LocationPermissionException();
+      }
     }
-    return permissionStatus == PermissionStatus.granted;
   }
 
-  // void getRealTimeLocation(void Function(LocationData event)? onData) {
-  //   location.onLocationChanged.listen(onData);
-  // }
+  void getRealTimeLocation(void Function(LocationData event)? onData) async {
+    await checkAndRequestLocationService();
+    await checkAndRequestLocationPermission();
+    location.onLocationChanged.listen(onData);
+  }
+
   Future<LocationData> getLocation() async {
+    await checkAndRequestLocationService();
+    await checkAndRequestLocationPermission();
     return await location.getLocation();
   }
 }
+
+class LocationServiceException implements Exception {}
+
+class LocationPermissionException implements Exception {}
