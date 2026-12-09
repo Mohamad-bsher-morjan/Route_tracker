@@ -4,6 +4,7 @@ import 'package:route_tracker_app/views/google_map_view.dart';
 void main() {
   runApp(const RouteTrackerApp());
 }
+
 class RouteTrackerApp extends StatelessWidget {
   const RouteTrackerApp({super.key});
 

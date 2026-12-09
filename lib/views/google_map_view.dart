@@ -45,7 +45,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
         markerId: MarkerId('My location'),
         position: currentPosition,
       );
-      
+
       CameraPosition myCuurentCameraPosition = CameraPosition(
         target: currentPosition,
         zoom: 16,
@@ -54,9 +54,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
         CameraUpdate.newCameraPosition(myCuurentCameraPosition),
       );
       markers.add(currentLocationMarker);
-      setState(() {
-        
-      });
+      setState(() {});
     } on LocationServiceException catch (e) {
       // TODO
     } on LocationPermissionException catch (e) {
@@ -66,3 +64,8 @@ class _GoogleMapViewState extends State<GoogleMapView> {
     }
   }
 }
+//create text field
+//listen to the text field
+//serach place
+//display results
+//create route between 2 locations
