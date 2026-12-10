@@ -13,13 +13,24 @@ class GoogleMapView extends StatefulWidget {
 class _GoogleMapViewState extends State<GoogleMapView> {
   late CameraPosition initialCameraPosition;
   late LocationService locationService;
+  late TextEditingController textEditingController;
   late GoogleMapController googleMapController;
   Set<Marker> markers = {};
   @override
   void initState() {
+    textEditingController = TextEditingController();
     initialCameraPosition = const CameraPosition(zoom: 0, target: LatLng(0, 0));
     locationService = LocationService();
+    textEditingController.addListener(() {
+      print(textEditingController.text);
+    });
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    textEditingController.dispose();
+    super.dispose();
   }
 
   @override
@@ -38,8 +49,9 @@ class _GoogleMapViewState extends State<GoogleMapView> {
         Positioned(
           top: 16,
           left: 16,
-          right: 16
-          ,child: const CustomTextField()),
+          right: 16,
+          child: CustomTextField(textEditingController: textEditingController),
+        ),
       ],
     );
   }
@@ -74,7 +86,6 @@ class _GoogleMapViewState extends State<GoogleMapView> {
     }
   }
 }
-
 
 //create text field
 //listen to the text field
