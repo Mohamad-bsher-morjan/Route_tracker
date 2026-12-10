@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:route_tracker_app/models/place_autocomplete_model/place_autocomplete_model.dart';
 import 'package:route_tracker_app/utils/google_maps_places_service.dart';
 import 'package:route_tracker_app/utils/location_service.dart';
+import 'package:route_tracker_app/widgets/custom_list_view.dart';
 import 'package:route_tracker_app/widgets/custom_text_field.dart';
 
 class GoogleMapView extends StatefulWidget {
@@ -18,6 +20,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
   late TextEditingController textEditingController;
   late GoogleMapController googleMapController;
   Set<Marker> markers = {};
+  List<PlaceAutocompleteModel> places = [];
   @override
   void initState() {
     googleMapsPlacesService = GoogleMapsPlacesService();
@@ -30,11 +33,21 @@ class _GoogleMapViewState extends State<GoogleMapView> {
 
   void fetchPredictions() {
     textEditingController.addListener(() async {
-      if (textEditingController.text.isNotEmpty) {
-        var result = await googleMapsPlacesService.getPredictions(
-          input: textEditingController.text,
-        );
+      final input = textEditingController.text.trim();
+      if (input.isEmpty) {
+        setState(() {
+          places.clear();
+        });
+        return;
       }
+      final result = await googleMapsPlacesService.getPredictions(input: input);
+      if (textEditingController.text.trim() != input) {
+        return;
+      }
+      setState(() {
+        places.clear();
+        places.addAll(result);
+      });
     });
   }
 
@@ -61,7 +74,19 @@ class _GoogleMapViewState extends State<GoogleMapView> {
           top: 16,
           left: 16,
           right: 16,
-          child: CustomTextField(textEditingController: textEditingController),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CustomTextField(textEditingController: textEditingController),
+              if (places.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 300),
+                  child: CustomListView(places: places),
+                ),
+              ],
+            ],
+          ),
         ),
       ],
     );
