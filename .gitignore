@@ -47,6 +47,7 @@ app.*.map.json
 # Local configuration (contains secrets/keys)
 /android/local.properties
 /android/key.properties
+/lib/config/app_config.dart
 
 # Widget Preview related
 .widget_preview/

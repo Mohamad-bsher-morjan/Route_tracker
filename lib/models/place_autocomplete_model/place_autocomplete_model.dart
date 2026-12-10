@@ -5,7 +5,7 @@ class PlaceAutocompleteModel {
 
   PlaceAutocompleteModel({this.placePrediction});
 
-  factory PlaceAutocompleteModel.fromJson(Map<String, dynamic> json) {
+  factory PlaceAutocompleteModel.fromMap(Map<String, dynamic> json) {
     return PlaceAutocompleteModel(
       placePrediction: json['placePrediction'] == null
           ? null
@@ -15,7 +15,7 @@ class PlaceAutocompleteModel {
     );
   }
 
-  Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toMap() => {
     'placePrediction': placePrediction?.toJson(),
   };
 }

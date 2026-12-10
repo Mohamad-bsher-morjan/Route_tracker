@@ -37,6 +37,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   location: ^10.2.0
   google_maps_flutter: ^2.20.1
+  dio: ^5.11.1
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:

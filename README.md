@@ -2,6 +2,13 @@
 
 A new Flutter project.
 
+## Local configuration
+
+This project expects a local config file that is not committed:
+
+1. Copy `lib/config/app_config.example.dart` to `lib/config/app_config.dart`.
+2. Set your Google Places API key in `lib/config/app_config.dart`.
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
