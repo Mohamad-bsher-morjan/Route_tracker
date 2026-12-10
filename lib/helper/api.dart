@@ -14,7 +14,8 @@ class Api {
       return jsonDecode(response.body);
     }
     throw Exception(
-        'there is a problem with status code ${response.statusCode} with body ${response.body}');
+      'there is a problem with status code ${response.statusCode} with body ${response.body}',
+    );
   }
 
   Future<dynamic> post({
@@ -28,14 +29,18 @@ class Api {
       ...?extraHeaders,
     };
 
-    final response =
-        await http.post(Uri.parse(url), body: body, headers: headers);
+    final response = await http.post(
+      Uri.parse(url),
+      body: body,
+      headers: headers,
+    );
 
     if (response.statusCode == 200) {
       return jsonDecode(response.body);
     }
     throw Exception(
-        'there is a problem with status code ${response.statusCode} with body ${response.body}');
+      'there is a problem with status code ${response.statusCode} with body ${response.body}',
+    );
   }
 
   Future<dynamic> put({
@@ -48,13 +53,17 @@ class Api {
       if (token != null) 'Authorization': 'Bearer $token',
     };
 
-    final response =
-        await http.put(Uri.parse(url), body: body, headers: headers);
+    final response = await http.put(
+      Uri.parse(url),
+      body: body,
+      headers: headers,
+    );
 
     if (response.statusCode == 200) {
       return jsonDecode(response.body);
     }
     throw Exception(
-        'there is a problem with status code ${response.statusCode} with body ${response.body}');
+      'there is a problem with status code ${response.statusCode} with body ${response.body}',
+    );
   }
 }

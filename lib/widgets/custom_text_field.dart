@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 class CustomTextField extends StatelessWidget {
   const new({super.key, required this.textEditingController});
 
-final TextEditingController textEditingController;
+  final TextEditingController textEditingController;
   @override
   Widget build(BuildContext context) {
     return TextField(
@@ -22,8 +22,8 @@ final TextEditingController textEditingController;
 
   OutlineInputBorder buildBorder() {
     return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: Colors.transparent),
-      );
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(color: Colors.transparent),
+    );
   }
 }

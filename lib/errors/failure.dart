@@ -63,7 +63,8 @@ class ServerFailure extends Failure {
       );
     } else {
       return ServerFailure(
-        errMessage: 'Opps, There was an Error , please try again (code: $statusCode)',
+        errMessage:
+            'Opps, There was an Error , please try again (code: $statusCode)',
       );
     }
   }

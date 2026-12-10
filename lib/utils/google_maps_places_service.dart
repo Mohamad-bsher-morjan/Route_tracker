@@ -22,10 +22,10 @@ class GoogleMapsPlacesService {
 
     final data = response['suggestions'] as List? ?? [];
 
-return data
-    .whereType<Map<String, dynamic>>()
-    .map(PlaceAutocompleteModel.fromMap)
-    .where((m) => m.placePrediction?.text?.text != null)
-    .toList();
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(PlaceAutocompleteModel.fromMap)
+        .where((m) => m.placePrediction?.text?.text != null)
+        .toList();
   }
 }

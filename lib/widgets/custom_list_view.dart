@@ -23,8 +23,7 @@ class CustomListView extends StatelessWidget {
             title: Text(prediction.text?.text ?? ''),
             trailing: IconButton(
               icon: const Icon(Icons.north_west, size: 20),
-              onPressed: () {
-              },
+              onPressed: () {},
             ),
             onTap: () {},
           );
