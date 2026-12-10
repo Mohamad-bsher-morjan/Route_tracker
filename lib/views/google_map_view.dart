@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:route_tracker_app/utils/google_maps_places_service.dart';
 import 'package:route_tracker_app/utils/location_service.dart';
 import 'package:route_tracker_app/widgets/custom_text_field.dart';
 
@@ -11,6 +12,7 @@ class GoogleMapView extends StatefulWidget {
 }
 
 class _GoogleMapViewState extends State<GoogleMapView> {
+  late GoogleMapsPlacesService googleMapsPlacesService;
   late CameraPosition initialCameraPosition;
   late LocationService locationService;
   late TextEditingController textEditingController;
@@ -18,13 +20,22 @@ class _GoogleMapViewState extends State<GoogleMapView> {
   Set<Marker> markers = {};
   @override
   void initState() {
+    googleMapsPlacesService = GoogleMapsPlacesService();
     textEditingController = TextEditingController();
     initialCameraPosition = const CameraPosition(zoom: 0, target: LatLng(0, 0));
     locationService = LocationService();
-    textEditingController.addListener(() {
-      print(textEditingController.text);
-    });
+    fetchPredictions();
     super.initState();
+  }
+
+  void fetchPredictions() {
+    textEditingController.addListener(() async {
+      if (textEditingController.text.isNotEmpty) {
+        var result = await googleMapsPlacesService.getPredictions(
+          input: textEditingController.text,
+        );
+      }
+    });
   }
 
   @override
