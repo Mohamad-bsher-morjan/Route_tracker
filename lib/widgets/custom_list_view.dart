@@ -1,16 +1,40 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:route_tracker_app/models/place_autocomplete_model/place_autocomplete_model.dart';
+import 'package:route_tracker_app/models/place_details_model/place_details_model.dart';
 import 'package:route_tracker_app/utils/google_maps_places_service.dart';
 
 class CustomListView extends StatelessWidget {
-  const new({
+  const CustomListView({
     super.key,
     required this.places,
     required this.googleMapsPlacesService,
+    required this.onPlaceSelected,
   });
 
   final List<PlaceAutocompleteModel> places;
+  final Function(PlaceDetailsModel) onPlaceSelected;
   final GoogleMapsPlacesService googleMapsPlacesService;
+
+  // Future<void> _selectPlace(int index) async {
+  //   final place = places[index].placePrediction?.place;
+  //   debugPrint('TAP index=$index place=$place');
+
+  //   if (place == null || place.isEmpty) {
+  //     debugPrint('No place id for this suggestion');
+  //     return;
+  //   }
+
+  //   try {
+  //     final details = await googleMapsPlacesService.getPlaceDetails(
+  //       place: place,
+  //     );
+  //     debugPrint('DETAILS formattedAddress=${details.formattedAddress}');
+  //     onPlaceSelected(details);
+  //   } catch (e, st) {
+  //     debugPrint('getPlaceDetails failed: $e\n$st');
+  //   }
+  // }
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -29,10 +53,12 @@ class CustomListView extends StatelessWidget {
             trailing: IconButton(
               icon: const Icon(Icons.north_west, size: 20),
               onPressed: () async {
-                var placeDetails = await googleMapsPlacesService
-                    .getPlaceDetails(
-                      place: places[index].placePrediction!.place.toString(),
-                    );
+                final place = prediction.place;
+                if (place == null || place.isEmpty) return;
+
+                final placeDetails = await googleMapsPlacesService
+                    .getPlaceDetails(place: place);
+                onPlaceSelected(placeDetails);
               },
             ),
             onTap: () {},
