@@ -82,7 +82,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
                 const SizedBox(height: 8),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxHeight: 300),
-                  child: CustomListView(places: places),
+                  child: CustomListView(places: places,googleMapsPlacesService: googleMapsPlacesService,),
                 ),
               ],
             ],

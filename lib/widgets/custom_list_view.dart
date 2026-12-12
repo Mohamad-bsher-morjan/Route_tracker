@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:route_tracker_app/models/place_autocomplete_model/place_autocomplete_model.dart';
+import 'package:route_tracker_app/utils/google_maps_places_service.dart';
 
 class CustomListView extends StatelessWidget {
-  const new({super.key, required this.places});
+  const new({
+    super.key,
+    required this.places,
+    required this.googleMapsPlacesService,
+  });
 
   final List<PlaceAutocompleteModel> places;
-
+  final GoogleMapsPlacesService googleMapsPlacesService;
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -23,7 +28,12 @@ class CustomListView extends StatelessWidget {
             title: Text(prediction.text?.text ?? ''),
             trailing: IconButton(
               icon: const Icon(Icons.north_west, size: 20),
-              onPressed: () {},
+              onPressed: () async {
+                var placeDetails = await googleMapsPlacesService
+                    .getPlaceDetails(
+                      place: places[index].placePrediction!.place.toString(),
+                    );
+              },
             ),
             onTap: () {},
           );

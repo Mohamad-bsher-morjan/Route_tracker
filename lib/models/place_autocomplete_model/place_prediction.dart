@@ -6,7 +6,7 @@ class PlacePrediction {
   String? placeId;
   Text? text;
   StructuredFormat? structuredFormat;
-  List<dynamic>? types;
+  List<String>? types;
 
   PlacePrediction({
     this.place,
@@ -28,7 +28,9 @@ class PlacePrediction {
           : StructuredFormat.fromJson(
               json['structuredFormat'] as Map<String, dynamic>,
             ),
-      types: json['types'] as List<dynamic>?,
+      types: (json['types'] as List<dynamic>?)
+          ?.map((e) => e.toString())
+          .toList(),
     );
   }
 
