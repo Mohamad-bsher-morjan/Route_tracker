@@ -9,12 +9,14 @@ class GoogleMapsPlacesService {
   final String baseUrl = 'https://places.googleapis.com/v1';
   Future<List<PlaceAutocompleteModel>> getPredictions({
     required String input,
+    required String sessionToken,
   }) async {
     if (input.trim().isEmpty) return [];
 
     final response = await Api().post(
       url: '$baseUrl/places:autocomplete',
-      body: jsonEncode({'input': input}),
+      body: jsonEncode({'input': input, 'sessionToken': sessionToken}),
+
       extraHeaders: {
         'Content-Type': 'application/json',
         'X-Goog-Api-Key': AppConfig.googlePlacesApiKey,

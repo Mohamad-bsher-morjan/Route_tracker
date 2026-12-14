@@ -5,6 +5,7 @@ import 'package:route_tracker_app/utils/google_maps_places_service.dart';
 import 'package:route_tracker_app/utils/location_service.dart';
 import 'package:route_tracker_app/widgets/custom_list_view.dart';
 import 'package:route_tracker_app/widgets/custom_text_field.dart';
+import 'package:uuid/uuid.dart';
 
 class GoogleMapView extends StatefulWidget {
   const GoogleMapView({super.key});
@@ -14,15 +15,18 @@ class GoogleMapView extends StatefulWidget {
 }
 
 class _GoogleMapViewState extends State<GoogleMapView> {
+  String? sessionToken;
   late GoogleMapsPlacesService googleMapsPlacesService;
   late CameraPosition initialCameraPosition;
   late LocationService locationService;
   late TextEditingController textEditingController;
   late GoogleMapController googleMapController;
+  late Uuid uuid;
   Set<Marker> markers = {};
   List<PlaceAutocompleteModel> places = [];
   @override
   void initState() {
+    uuid = const Uuid();
     googleMapsPlacesService = GoogleMapsPlacesService();
     textEditingController = TextEditingController();
     initialCameraPosition = const CameraPosition(zoom: 0, target: LatLng(0, 0));
@@ -33,6 +37,9 @@ class _GoogleMapViewState extends State<GoogleMapView> {
 
   void fetchPredictions() {
     textEditingController.addListener(() async {
+      sessionToken ??= uuid.v4();
+      print(sessionToken);
+
       final input = textEditingController.text.trim();
       if (input.isEmpty) {
         setState(() {
@@ -40,7 +47,10 @@ class _GoogleMapViewState extends State<GoogleMapView> {
         });
         return;
       }
-      final result = await googleMapsPlacesService.getPredictions(input: input);
+      final result = await googleMapsPlacesService.getPredictions(
+        input: input,
+        sessionToken: sessionToken!,
+      );
       if (textEditingController.text.trim() != input) {
         return;
       }
@@ -86,6 +96,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
                     onPlaceSelected: (placeDetailsModel) {
                       textEditingController.clear();
                       places.clear();
+                      sessionToken = null;
                       setState(() {});
                     },
                     places: places,
