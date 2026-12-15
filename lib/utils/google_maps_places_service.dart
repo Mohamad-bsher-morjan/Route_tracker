@@ -23,8 +23,8 @@ class GoogleMapsPlacesService {
       },
     );
 
-    final data = response['suggestions'] as List? ?? [];
-
+    final data =
+        (response as Map<String, dynamic>)['suggestions'] as List? ?? [];
     return data
         .whereType<Map<String, dynamic>>()
         .map(PlaceAutocompleteModel.fromMap)
