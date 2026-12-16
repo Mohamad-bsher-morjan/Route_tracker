@@ -11,8 +11,8 @@ class RouteInfoModel {
   String? units;
 
   RouteInfoModel({
-    this.origin,
-    this.destination,
+    required this.origin,
+    required this.destination,
     this.travelMode,
     this.routingPreference,
     this.computeAlternativeRoutes,
