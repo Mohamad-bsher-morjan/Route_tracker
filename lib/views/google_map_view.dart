@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -109,6 +111,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
                   constraints: const BoxConstraints(maxHeight: 300),
                   child: CustomListView(
                     onPlaceSelected: (placeDetailsModel) async {
+                      FocusScope.of(context).unfocus();
                       textEditingController.clear();
                       places.clear();
                       sessionToken = null;
@@ -213,6 +216,26 @@ class _GoogleMapViewState extends State<GoogleMapView> {
       points: points,
     );
     polylines.add(polylineRoute);
+    LatLngBounds bounds = getLatLngBounds(points);
+    googleMapController.animateCamera(CameraUpdate.newLatLngBounds(bounds, 16));
     setState(() {});
+  }
+
+  LatLngBounds getLatLngBounds(List<LatLng> points) {
+    var southWestLatitude = points.first.latitude;
+    var southWestLongitude = points.first.longitude;
+    var northEastLatitude = points.first.latitude;
+    var northEastLongitude = points.first.longitude;
+
+    for (var point in points) {
+      southWestLatitude = min(southWestLatitude, point.latitude);
+      southWestLongitude = min(southWestLongitude, point.longitude);
+      northEastLatitude = max(northEastLatitude, point.latitude);
+      northEastLongitude = max(northEastLongitude, point.longitude);
+    }
+    return LatLngBounds(
+      southwest: LatLng(southWestLatitude, southWestLongitude),
+      northeast: LatLng(northEastLatitude, northEastLongitude),
+    );
   }
 }
