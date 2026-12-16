@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:route_tracker_app/config/app_config.dart';
 import 'package:route_tracker_app/helper/api.dart';
 import 'package:route_tracker_app/models/route_info_model/route_info_model.dart';
@@ -12,7 +14,7 @@ class RoutesService {
   }) async {
     final result = await Api().post(
       url: baseUrl,
-      body: routeInfoModel.toJson(),
+      body: jsonEncode(routeInfoModel.toJson()),
       extraHeaders: {
         'Content-Type': 'application/json',
         'X-Goog-Api-Key': AppConfig.googlePlacesApiKey,

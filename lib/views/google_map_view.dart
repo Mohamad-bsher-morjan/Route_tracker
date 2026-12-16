@@ -36,6 +36,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
   late GoogleMapController googleMapController;
   late Uuid uuid;
   Set<Marker> markers = {};
+  Set<Polyline> polylines = {};
   List<PlaceAutocompleteModel> places = [];
   @override
   void initState() {
@@ -85,6 +86,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
     return Stack(
       children: [
         GoogleMap(
+          polylines: polylines,
           markers: markers,
           onMapCreated: (controller) {
             googleMapController = controller;
@@ -106,16 +108,26 @@ class _GoogleMapViewState extends State<GoogleMapView> {
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxHeight: 300),
                   child: CustomListView(
-                    onPlaceSelected: (placeDetailsModel) {
+                    onPlaceSelected: (placeDetailsModel) async {
                       textEditingController.clear();
                       places.clear();
                       sessionToken = null;
                       setState(() {});
-                      destination = LatLng(
-                        placeDetailsModel.location!.latitude!,
-                        placeDetailsModel.location!.longitude!,
-                      );
-                      getRouteData();
+
+                      final lat = placeDetailsModel.location?.latitude;
+                      final lng = placeDetailsModel.location?.longitude;
+                      if (lat == null || lng == null) {
+                        // Optional: show a message/snackbar that location is unavailable
+                        return;
+                      }
+
+                      destination = LatLng(lat, lng);
+                      var points = await getRouteData();
+                      if (points.isEmpty) {
+                        // Optional: show a message that no route was found
+                        return;
+                      }
+                      displayRoute(points);
                     },
                     places: places,
                     googleMapsPlacesService: googleMapsPlacesService,
@@ -184,12 +196,23 @@ class _GoogleMapViewState extends State<GoogleMapView> {
   }
 
   List<LatLng> getDecodedRoute(RoutesModel routes) {
-    List<PointLatLng> result = PolylinePoints.decodePolyline(
-      routes.routes!.first.polyline!.encodedPolyline!,
+    final encoded = routes.routes?.firstOrNull?.polyline?.encodedPolyline;
+    if (encoded == null || encoded.isEmpty) {
+      return [];
+    }
+
+    List<PointLatLng> result = PolylinePoints.decodePolyline(encoded);
+    return result.map((e) => LatLng(e.latitude, e.longitude)).toList();
+  }
+
+  void displayRoute(List<LatLng> points) {
+    Polyline polylineRoute = Polyline(
+      color: Colors.blue,
+      width: 5,
+      polylineId: PolylineId('route'),
+      points: points,
     );
-    List<LatLng> points = result
-        .map((e) => LatLng(e.latitude, e.longitude))
-        .toList();
-    return points;
+    polylines.add(polylineRoute);
+    setState(() {});
   }
 }
