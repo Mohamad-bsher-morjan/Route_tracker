@@ -1,5 +1,7 @@
+import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:route_tracker_app/config/app_config.dart';
 import 'package:route_tracker_app/models/place_autocomplete_model/place_autocomplete_model.dart';
 import 'package:route_tracker_app/models/route_info_model/destination.dart';
 import 'package:route_tracker_app/models/route_info_model/lat_lng.dart';
@@ -154,7 +156,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
     }
   }
 
-  Future<RouteModel> getRouteData() async {
+  Future<List<LatLng>> getRouteData() async {
     final routeInfoModel = RouteInfoModel(
       origin: Origin(
         location: Location(
@@ -176,6 +178,18 @@ class _GoogleMapViewState extends State<GoogleMapView> {
     RoutesModel routes = await routesService.fetchRoutes(
       routeInfoModel: routeInfoModel,
     );
-    return routes.routes!.first;
+    PolylinePoints(apiKey: AppConfig.googlePlacesApiKey);
+    List<LatLng> points = getDecodedRoute(routes);
+    return points;
+  }
+
+  List<LatLng> getDecodedRoute(RoutesModel routes) {
+    List<PointLatLng> result = PolylinePoints.decodePolyline(
+      routes.routes!.first.polyline!.encodedPolyline!,
+    );
+    List<LatLng> points = result
+        .map((e) => LatLng(e.latitude, e.longitude))
+        .toList();
+    return points;
   }
 }
