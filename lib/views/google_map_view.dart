@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:route_tracker_app/models/place_autocomplete_model/place_autocomplete_model.dart';
@@ -26,6 +28,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
   Set<Marker> markers = {};
   Set<Polyline> polylines = {};
   List<PlaceAutocompleteModel> places = [];
+  Timer? debounce;
   @override
   void initState() {
     uuid = const Uuid();
@@ -37,22 +40,28 @@ class _GoogleMapViewState extends State<GoogleMapView> {
   }
 
   void fetchPredictions() {
-    textEditingController.addListener(() async {
-      sessionToken ??= uuid.v4();
+    textEditingController.addListener(() {
+      if (debounce?.isActive ?? false) {
+        debounce?.cancel();
+      }
+      debounce = Timer(const Duration(microseconds: 100), () async {
+        sessionToken ??= uuid.v4();
 
-      final input = textEditingController.text.trim();
-      await mapServices.getPredictions(
-        input: input,
-        sessionToken: sessionToken!,
-        places: places,
-      );
-      setState(() {});
+        final input = textEditingController.text.trim();
+        await mapServices.getPredictions(
+          input: input,
+          sessionToken: sessionToken!,
+          places: places,
+        );
+        setState(() {});
+      });
     });
   }
 
   @override
   void dispose() {
     textEditingController.dispose();
+    debounce?.cancel();
     super.dispose();
   }
 

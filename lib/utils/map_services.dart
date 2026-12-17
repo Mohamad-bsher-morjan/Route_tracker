@@ -135,7 +135,6 @@ class MapServices {
   }
 
   Future<PlaceDetailsModel> getPlaceDetails({required String place}) async {
-   return await placesService.getPlaceDetails(place: place);
-
+    return await placesService.getPlaceDetails(place: place);
   }
 }
