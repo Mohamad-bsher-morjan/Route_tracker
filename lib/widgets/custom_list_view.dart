@@ -13,7 +13,7 @@ class CustomListView extends StatelessWidget {
 
   final List<PlaceAutocompleteModel> places;
   final Function(PlaceDetailsModel) onPlaceSelected;
-  final GoogleMapsPlacesService googleMapsPlacesService;
+  final PlacesService googleMapsPlacesService;
 
   // Future<void> _selectPlace(int index) async {
   //   final place = places[index].placePrediction?.place;

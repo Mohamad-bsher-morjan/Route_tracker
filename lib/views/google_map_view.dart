@@ -10,7 +10,6 @@ import 'package:route_tracker_app/models/route_info_model/lat_lng.dart';
 import 'package:route_tracker_app/models/route_info_model/location.dart';
 import 'package:route_tracker_app/models/route_info_model/origin.dart';
 import 'package:route_tracker_app/models/route_info_model/route_info_model.dart';
-import 'package:route_tracker_app/models/routes_model/route.dart';
 import 'package:route_tracker_app/models/routes_model/routes_model.dart';
 import 'package:route_tracker_app/utils/google_maps_places_service.dart';
 import 'package:route_tracker_app/utils/location_service.dart';
@@ -31,7 +30,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
   late RoutesService routesService;
   late LatLng currentLocation;
   late LatLng destination;
-  late GoogleMapsPlacesService googleMapsPlacesService;
+  late PlacesService placesService;
   late CameraPosition initialCameraPosition;
   late LocationService locationService;
   late TextEditingController textEditingController;
@@ -43,7 +42,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
   @override
   void initState() {
     uuid = const Uuid();
-    googleMapsPlacesService = GoogleMapsPlacesService();
+    placesService = PlacesService();
     textEditingController = TextEditingController();
     initialCameraPosition = const CameraPosition(zoom: 0, target: LatLng(0, 0));
     locationService = LocationService();
@@ -63,7 +62,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
         });
         return;
       }
-      final result = await googleMapsPlacesService.getPredictions(
+      final result = await placesService.getPredictions(
         input: input,
         sessionToken: sessionToken!,
       );
@@ -133,7 +132,7 @@ class _GoogleMapViewState extends State<GoogleMapView> {
                       displayRoute(points);
                     },
                     places: places,
-                    googleMapsPlacesService: googleMapsPlacesService,
+                    googleMapsPlacesService: placesService,
                   ),
                 ),
               ],

@@ -5,7 +5,7 @@ import 'package:route_tracker_app/helper/api.dart';
 import 'package:route_tracker_app/models/place_autocomplete_model/place_autocomplete_model.dart';
 import 'package:route_tracker_app/models/place_details_model/place_details_model.dart';
 
-class GoogleMapsPlacesService {
+class PlacesService {
   final String baseUrl = 'https://places.googleapis.com/v1';
   Future<List<PlaceAutocompleteModel>> getPredictions({
     required String input,
